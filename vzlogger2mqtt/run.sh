@@ -114,8 +114,6 @@ METER1_DEVICE="$(bashio::config 'meter1_device')"
 # null → empty string for optional fields
 [[ "$METER1_PULLSEQ" == "null" ]] && METER1_PULLSEQ=""
 [[ "$METER1_ACKSEQ"  == "null" ]] && METER1_ACKSEQ=""
-[[ "$METER1_AGGFIXEDINTERVAL" == "null" ]] && METER1_AGGFIXEDINTERVAL=true
-[[ "$METER1_DUPLICATES" == "null" ]] && METER1_DUPLICATES=60
 
 # ── Build meter1 channels JSON array ─────────────────────────────────────────
 METER1_CHANNELS=$(jq '[.meter1_channels[] | {uuid: "1", api: "null", identifier: .identifier, aggmode: .aggmode}]' /data/options.json)
@@ -134,7 +132,7 @@ METER1_OBJ=$(jq -n \
     --argjson read_timeout   "$METER1_READ_TIMEOUT"   \
     --argjson use_local_time "$METER1_USE_LOCAL_TIME" \
     --argjson aggfixedinterval "$METER1_AGGFIXEDINTERVAL" \
-    --argjson duplicates "$METER1_DUPLICATES" \
+    --argjson duplicates     "$METER1_DUPLICATES"     \
     --argjson channels       "$METER1_CHANNELS"       \
     '{
         protocol:         $protocol,
@@ -186,7 +184,7 @@ if [[ -n "$METER2_DEVICE" ]]; then
     [[ "$METER2_READ_TIMEOUT"   == "null" ]] && METER2_READ_TIMEOUT=10
     [[ "$METER2_USE_LOCAL_TIME" == "null" ]] && METER2_USE_LOCAL_TIME=false
     [[ "$METER2_AGGFIXEDINTERVAL" == "null" ]] && METER2_AGGFIXEDINTERVAL=true
-    [[ "$METER2_DUPLICATES" == "null" ]] && METER2_DUPLICATES=60
+    [[ "$METER2_DUPLICATES"     == "null" ]] && METER2_DUPLICATES=60
 
     METER2_CHANNELS=$(jq '[(.meter2_channels // [])[] | {uuid: "1", api: "null", identifier: .identifier, aggmode: .aggmode}]' /data/options.json)
 
@@ -203,7 +201,7 @@ if [[ -n "$METER2_DEVICE" ]]; then
         --argjson read_timeout   "$METER2_READ_TIMEOUT"   \
         --argjson use_local_time "$METER2_USE_LOCAL_TIME" \
         --argjson aggfixedinterval "$METER2_AGGFIXEDINTERVAL" \
-        --argjson duplicates     "$METER2_DUPLICATES" \
+        --argjson duplicates     "$METER2_DUPLICATES"     \
         --argjson channels       "$METER2_CHANNELS"       \
         '{
             protocol:         $protocol,

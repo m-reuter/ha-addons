@@ -1,6 +1,6 @@
 {
   "name": "vzlogger to MQTT Gateway",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "slug": "vzlogger2mqtt",
   "description": "vzlogger - Read your Smart Meter",
   "url": "https://github.com/m-reuter/ha-addons/tree/master/vzlogger2mqtt",
@@ -41,8 +41,8 @@
     "meter1_interval": 0,
     "meter1_read_timeout": 10,
     "meter1_use_local_time": false,
-    "meter1_aggfixedinterval": false,
-    "meter1_duplicates": 0,
+    "meter1_aggfixedinterval": true,
+    "meter1_duplicates": 60,
     "meter1_device": "",
     "meter1_channels": [
       {
@@ -64,8 +64,8 @@
     "meter2_interval": 0,
     "meter2_read_timeout": 10,
     "meter2_use_local_time": false,
-    "meter2_aggfixedinterval": false,
-    "meter2_duplicates": 0,
+    "meter2_aggfixedinterval": true,
+    "meter2_duplicates": 60,
     "meter2_device": "",
     "meter2_channels": [
       {
@@ -102,7 +102,7 @@
     "meter1_read_timeout": "int",
     "meter1_use_local_time": "bool",
     "meter1_aggfixedinterval": "bool",
-    "meter1_duplicates": "int",
+    "meter1_duplicates": "int(0,)",
     "meter1_device": "str",
     "meter1_channels": [
       {
@@ -121,7 +121,7 @@
     "meter2_read_timeout": "int?",
     "meter2_use_local_time": "bool?",
     "meter2_aggfixedinterval": "bool?",
-    "meter2_duplicates": "int?",
+    "meter2_duplicates": "int(0,)?",
     "meter2_device": "str?",
     "meter2_channels": [
       {
