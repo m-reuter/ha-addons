@@ -107,6 +107,7 @@ METER1_AGGTIME="$(bashio::config 'meter1_aggtime')"
 METER1_INTERVAL="$(bashio::config 'meter1_interval')"
 METER1_READ_TIMEOUT="$(bashio::config 'meter1_read_timeout')"
 METER1_USE_LOCAL_TIME="$(bashio::config 'meter1_use_local_time')"
+METER1_AGGFIXEDINTERVAL="$(bashio::config 'meter1_aggfixedinterval')"
 METER1_DEVICE="$(bashio::config 'meter1_device')"
 
 # null → empty string for optional fields
@@ -129,6 +130,7 @@ METER1_OBJ=$(jq -n \
     --argjson interval       "$METER1_INTERVAL"       \
     --argjson read_timeout   "$METER1_READ_TIMEOUT"   \
     --argjson use_local_time "$METER1_USE_LOCAL_TIME" \
+    --argjson aggfixedinterval "$METER1_AGGFIXEDINTERVAL" \
     --argjson channels       "$METER1_CHANNELS"       \
     '{
         protocol:         $protocol,
@@ -142,8 +144,7 @@ METER1_OBJ=$(jq -n \
         aggtime:          $aggtime,
         interval:         $interval,
         read_timeout:     $read_timeout,
-        aggfixedinterval: true,
-        duplicates:       60,
+        aggfixedinterval: $aggfixedinterval,
         use_local_time:   $use_local_time,
         channels:         $channels
     }')
@@ -165,6 +166,7 @@ if [[ -n "$METER2_DEVICE" ]]; then
     METER2_INTERVAL="$(bashio::config 'meter2_interval')"
     METER2_READ_TIMEOUT="$(bashio::config 'meter2_read_timeout')"
     METER2_USE_LOCAL_TIME="$(bashio::config 'meter2_use_local_time')"
+    METER2_AGGFIXEDINTERVAL="$(bashio::config 'meter2_aggfixedinterval')"
 
     # Apply defaults for optional fields that may come back as "null"
     [[ "$METER2_PROTOCOL"       == "null" ]] && METER2_PROTOCOL="sml"
@@ -177,6 +179,7 @@ if [[ -n "$METER2_DEVICE" ]]; then
     [[ "$METER2_INTERVAL"       == "null" ]] && METER2_INTERVAL=0
     [[ "$METER2_READ_TIMEOUT"   == "null" ]] && METER2_READ_TIMEOUT=10
     [[ "$METER2_USE_LOCAL_TIME" == "null" ]] && METER2_USE_LOCAL_TIME=false
+    [[ "$METER2_AGGFIXEDINTERVAL" == "null" ]] && METER2_AGGFIXEDINTERVAL=true
 
     METER2_CHANNELS=$(jq '[(.meter2_channels // [])[] | {uuid: "1", api: "null", identifier: .identifier, aggmode: .aggmode}]' /data/options.json)
 
@@ -192,6 +195,7 @@ if [[ -n "$METER2_DEVICE" ]]; then
         --argjson interval       "$METER2_INTERVAL"       \
         --argjson read_timeout   "$METER2_READ_TIMEOUT"   \
         --argjson use_local_time "$METER2_USE_LOCAL_TIME" \
+        --argjson aggfixedinterval "$METER2_AGGFIXEDINTERVAL" \
         --argjson channels       "$METER2_CHANNELS"       \
         '{
             protocol:         $protocol,
@@ -205,8 +209,7 @@ if [[ -n "$METER2_DEVICE" ]]; then
             aggtime:          $aggtime,
             interval:         $interval,
             read_timeout:     $read_timeout,
-            aggfixedinterval: true,
-            duplicates:       60,
+            aggfixedinterval: $aggfixedinterval,
             use_local_time:   $use_local_time,
             channels:         $channels
         }')

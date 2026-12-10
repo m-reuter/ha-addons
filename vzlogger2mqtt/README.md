@@ -57,7 +57,7 @@ Client certificate, private key file, and optional key passphrase for mutual TLS
 
 ### meter1_protocol / meter2_protocol (str)
 
-Meter protocol. Currently `sml` and `d0` are confirmed working.
+Meter protocol. Currently `sml`, `d0` and `s0` are confirmed working.
 
 ### meter1_parity / meter2_parity (str)
 
@@ -95,6 +95,10 @@ Time in seconds before the logger times out waiting for a meter response (defaul
 
 `true`: use local time instead of the timestamp sent by the meter (default: `false`).
 
+### meter1_aggfixedinterval / meter2_aggfixedinterval (bool)
+
+`true`: align the timestamps of aggregated values to multiples of `aggtime` (default: `true`). Only relevant if `aggtime` is greater than `0` and the channel `aggmode` is not `none`.
+
 ### meter1_device (str)
 
 Device name for the IR reader on the host OS, for example:
@@ -120,6 +124,25 @@ Here you specify the identifiers you want to read from the smart meter and how t
 On an Iskraemeco MT176 this reads the current consumption (`aggmode: avg`) and total consumption (`aggmode: max`).
 More details can be found on the Volkszaehler and vzlogger pages:
 https://wiki.volkszaehler.org/software/controller/vzlogger/overview_en
+
+### Example: S0 pulse meter (e.g. gas meter with reed contact)
+
+For an S0 pulse counter, such as the Volkszaehler gas meter reading head
+(https://wiki.volkszaehler.org/hardware/controllers/gaszaehler_lesekopf) on a Honeywell BK-G4 gas meter,
+every pulse must be forwarded individually, without aggregation:
+
+```yaml
+meter1_protocol: s0
+meter1_aggtime: -1
+meter1_device: /dev/serial/by-id/usb-Silicon_Labs_USB-Gaszaehler-Kopf_XXXXXXXX-if00-port0
+meter1_channels:
+  - identifier: Impulse
+    aggmode: none
+```
+
+The important settings are `aggtime: -1` and `aggmode: none` (no aggregation, so no pulse gets merged with
+others) and the `Impulse` identifier (otherwise vzlogger does not count the pulses). Each pulse corresponds to one
+meter increment (on the BK-G4: 0.01 m³), so the total consumption is the number of pulses times this factor.
 
 ## Troubleshooting
 
