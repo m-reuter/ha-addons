@@ -97,13 +97,7 @@ Time in seconds before the logger times out waiting for a meter response (defaul
 
 ### meter1_aggfixedinterval / meter2_aggfixedinterval (bool)
 
-`true`: align aggregated values to fixed `aggtime` intervals (default: `true`). Only relevant if `aggtime` is greater than `0`.
-
-### meter1_duplicates / meter2_duplicates (int)
-
-Time in seconds after which an unchanged value is sent again (default: `60`). Within that time, identical consecutive values are dropped to reduce MQTT traffic. `0` sends every value.
-
-For S0 pulse meters, set this to `0`: every pulse produces the same value, so with duplicate suppression enabled, pulses get lost at high consumption (see the S0 example below).
+`true`: align aggregated values to fixed `aggtime` intervals (default: `true`). Only relevant if `aggtime` is greater than `0` and the channel `aggmode` is not `none`.
 
 ### meter1_device (str)
 
@@ -135,20 +129,19 @@ https://wiki.volkszaehler.org/software/controller/vzlogger/overview_en
 
 For an S0 pulse counter, such as the Volkszaehler gas meter reading head
 (https://wiki.volkszaehler.org/hardware/controllers/gaszaehler_lesekopf) on a Honeywell BK-G4 gas meter,
-every pulse must be forwarded unaggregated and without duplicate suppression:
+every pulse must be forwarded individually, without aggregation:
 
 ```yaml
 meter1_protocol: s0
 meter1_aggtime: -1
-meter1_aggfixedinterval: false
-meter1_duplicates: 0
 meter1_device: /dev/serial/by-id/usb-Silicon_Labs_USB-Gaszaehler-Kopf_XXXXXXXX-if00-port0
 meter1_channels:
   - identifier: Impulse
     aggmode: none
 ```
 
-The `Impulse` identifier is required, otherwise vzlogger does not count the pulses. Each pulse corresponds to one
+The important settings are `aggtime: -1` and `aggmode: none` (no aggregation, so no pulse gets merged with
+others) and the `Impulse` identifier (otherwise vzlogger does not count the pulses). Each pulse corresponds to one
 meter increment (on the BK-G4: 0.01 m³), so the total consumption is the number of pulses times this factor.
 
 ## Troubleshooting
