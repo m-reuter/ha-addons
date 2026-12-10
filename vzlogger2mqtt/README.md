@@ -97,7 +97,7 @@ Time in seconds before the logger times out waiting for a meter response (defaul
 
 ### meter1_aggfixedinterval / meter2_aggfixedinterval (bool)
 
-`true`: align aggregated values to fixed `aggtime` intervals (default: `true`). Only relevant if `aggtime` is greater than `0` and the channel `aggmode` is not `none`.
+`true`: align the timestamps of aggregated values to multiples of `aggtime` (default: `true`). Only relevant if `aggtime` is greater than `0` and the channel `aggmode` is not `none`.
 
 ### meter1_device (str)
 
